@@ -2,9 +2,9 @@
 
 Turn Counter-Strike 2 demos into highlights and cinematic footage on Windows.
 
-**Project status — M0 · Technical validation.** No installable build is available yet. The first milestone for users is a local workflow that turns a selected kill in a `.dem` file into an MP4 with sound, without manual console commands.
+**M0 - Technical validation.** We're testing demo parsing and recording. There's no installable build yet. Our first goal is to let you select a kill in a `.dem` file and export an MP4 with sound without typing console commands.
 
-[Roadmap](docs/ROADMAP.md) · [Milestones](https://github.com/flxnsee/Fragtake/milestones) · [Issues](https://github.com/flxnsee/Fragtake/issues) · [Verification register](docs/verification.csv)
+[Roadmap](docs/ROADMAP.md) - [Milestones](https://github.com/flxnsee/Fragtake/milestones) - [Issues](https://github.com/flxnsee/Fragtake/issues) - [Verification register](docs/verification.csv)
 
 ## First experiments
 
@@ -14,7 +14,7 @@ Turn Counter-Strike 2 demos into highlights and cinematic footage on Windows.
 
 ## Contributing
 
-Use English for the product interface, website, source code, documentation, commits, issues and pull requests. Link the relevant issue and include reproduction steps and test results. When reporting a bug, include your Windows version and CS2 build. Keep demos, voice recordings, credentials and personal data private.
+Read the [contribution guide](CONTRIBUTING.md) before starting a task. It covers issues, branches, commits and pull requests.
 
 Fragtake is an independent project for local demo playback. Live matches are outside its scope.
 

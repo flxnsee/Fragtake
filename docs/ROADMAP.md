@@ -2,38 +2,38 @@
 
 Based on specification v1.0 dated 2026-12-17. The plan covers the Windows client, local capture, website, server and distribution. The [verification register](verification.csv) preserves the original requirement IDs. All targets are pending verification.
 
-**Product decision — English only.** The desktop UI, website, onboarding, diagnostics, documentation and development workflow use English. This supersedes the bilingual criteria in UX-05, WEB-01 and related acceptance checks. Keep all other criteria in effect.
+All product text and project discussions are in English. This replaces the bilingual requirements in UX-05, WEB-01 and their acceptance checks.
 
 ## Milestones and exit criteria
 
 | Milestone | Deliverable and exit criteria |
 | --- | --- |
-| [M0 · Technical validation](https://github.com/flxnsee/Fragtake/milestone/1) | Test all eight prototypes, prepare D1–D8, a compatibility matrix and screen mockups. Require working demo analysis and POV capture before M1. |
-| [M1 · First local clip](https://github.com/flxnsee/Fragtake/milestone/2) | On rig A, turn a real demo into a verified MP4 with sound without manual console commands. Preserve the original and normal game settings. |
-| [M2 · Automatic highlights](https://github.com/flxnsee/Fragtake/milestone/3) | Deliver the library, Valve and FACEIT sources, radar, clip groups, queue and concatenation. Pass AT-03 through AT-07 and recovery checks. |
-| [M3 · Cinematic camera](https://github.com/flxnsee/Fragtake/milestone/4) | Deliver Free, POV and Attach modes, curves, shortcuts and multiple takes. Match preview to capture in AT-08 and AT-09. |
-| [M4 · Scene, audio and export](https://github.com/flxnsee/Fragtake/milestone/5) | Validate appearance, layers, audio, sampling and 4K in AT-10 through AT-14 and AT-23. Publish measured profile compatibility. |
-| [M5 · Product beta](https://github.com/flxnsee/Fragtake/milestone/6) | Deliver installers, Steam sign-in, website, access controls, quotas, checkout, support and updates. Pass AT-01, AT-02 and AT-15 through AT-22. |
-| [M6 · Release](https://github.com/flxnsee/Fragtake/milestone/7) | Run regression tests across rigs A–C. Verify 117 requirements, 10 quality targets and all 24 acceptance scenarios. Test signing, migrations, rollback and recovery. |
+| [M0 - Technical validation](https://github.com/flxnsee/Fragtake/milestone/1) | Test all eight prototypes. Prepare fixtures D1-D8, a compatibility matrix and screen mockups. Demo analysis and POV capture must both work before M1. |
+| [M1 - First local clip](https://github.com/flxnsee/Fragtake/milestone/2) | On rig A, turn a real demo into a verified MP4 with sound without manual console commands. Preserve the original and normal game settings. |
+| [M2 - Automatic highlights](https://github.com/flxnsee/Fragtake/milestone/3) | Deliver the library, Valve and FACEIT sources, radar, clip groups, queue and concatenation. Pass AT-03 through AT-07 and recovery checks. |
+| [M3 - Cinematic camera](https://github.com/flxnsee/Fragtake/milestone/4) | Deliver Free, POV and Attach modes, curves, shortcuts and multiple takes. Match preview to capture in AT-08 and AT-09. |
+| [M4 - Scene, audio and export](https://github.com/flxnsee/Fragtake/milestone/5) | Validate appearance, layers, audio, sampling and 4K in AT-10 through AT-14 and AT-23. Publish measured profile compatibility. |
+| [M5 - Product beta](https://github.com/flxnsee/Fragtake/milestone/6) | Deliver installers, Steam sign-in, website, access controls, quotas, checkout, support and updates. Pass AT-01, AT-02 and AT-15 through AT-22. |
+| [M6 - Release](https://github.com/flxnsee/Fragtake/milestone/7) | Run regression tests across rigs A-C. Verify 117 requirements, 10 quality targets and all 24 acceptance scenarios. Test signing, migrations, rollback and recovery. |
 
-## M0 · Technical validation
+## M0 - Technical validation
 
-QA prepares authorized samples, checksums and independent annotations. Start with D1 and D6 on rig A. Record OS, driver, game, parser, adapter and FFmpeg versions. In parallel, prototype the library, event selection, capture and recovery screens.
+Prepare checksums and independent annotations for each demo you have permission to use. Start with D1 and D6 on rig A. Record OS, driver, game, parser, adapter and FFmpeg versions. In parallel, prototype the library, event selection, capture and recovery screens.
 
 | Issue | Coverage | Experiment |
 | --- | --- | --- |
-| [POC-01 · Index four real demos](https://github.com/flxnsee/Fragtake/issues/1) | D1–D4 · DEM-07–10 · NFR-02–03 | Run the isolated parser on Valve, FACEIT, tournament and incomplete demos. Compare ticks and players with independent annotations. Report coverage of positions, inputs, inventory and voice data. Mark missing fields as unknown. Compare an alternative parser if results diverge. |
-| [POC-02 · Capture ten seconds of POV footage with sound](https://github.com/flxnsee/Fragtake/issues/2) | D6 · APP-05–06 · OUT-04, OUT-09–10 · AT-18 | On rig A, launch a dedicated local demo session, seek to a known tick, capture ten seconds and inspect the output with FFprobe. Repeat after restarting. Check the original hash and normal launch settings. Refuse capture if another session is running. Failure blocks M1. |
-| [POC-03 · Compare camera paths with rendered takes](https://github.com/flxnsee/Fragtake/issues/3) | D7 · CAM-03–11 · AT-08–09 | Record a four-key path, a POV with changing FOV and attachments to the head and hand. Compare poses against the preview. Check that editor panels stay out of the export. List unavailable attachments in the compatibility matrix. |
-| [POC-04 · Measure layer synchronization](https://github.com/flxnsee/Fragtake/issues/4) | D2, D6, D7 · OUT-05–07, FX-11, FX-13 · AT-14 | Check depth, viewmodel alpha, input indicators, voice and game audio at the start, midpoint and end. Compare single-pass and multi-pass results. Keep missing layers open. |
-| [POC-05 · Measure sample rates and resource use](https://github.com/flxnsee/Fragtake/issues/5) | A, C · OUT-02–03 · NFR-06–07 · AT-13 | Measure 300, 600 and 900 distinct temporal samples per second at 60 FPS on the same moving scene. Test 4K and 240 FPS separately. Log elapsed time, drops, RAM, VRAM and disk usage. Exclude duplicate frames from sample counts. |
-| [POC-06 · Validate local scene changes](https://github.com/flxnsee/Fragtake/issues/6) | D7 · SKN-01–08 · FX-06–10 · AT-11–12 | Test loadouts, agents, maps, materials, environment and ReShade in an authorized local demo session. Verify original files after cleanup. Document limitations and disable unsupported operations. |
-| [POC-07 · Validate Valve and FACEIT sources](https://github.com/flxnsee/Fragtake/issues/7) | Test account · DEM-04–06 · AT-03 | Retrieve match history and an available Valve demo. Check FACEIT lookup and match links. Document access loss. Keep manual import available independently. |
-| [POC-08 · Validate dependency distribution and updates](https://github.com/flxnsee/Fragtake/issues/8) | A, B · APP-01–02 · SEC-04–05 · OPS-05 | Inventory component versions, sources and redistribution terms. Test installation on clean systems, signature validation, rejection of modified packages and rollback. Exclude components with unresolved distribution rights. |
+| [POC-01 - Index four real demos](https://github.com/flxnsee/Fragtake/issues/1) | D1-D4 - DEM-07 to 10 - NFR-02 to 03 | Run the isolated parser on Valve, FACEIT, tournament and incomplete demos. Compare ticks and players with independent annotations. Report coverage of positions, inputs, inventory and voice data. Mark missing fields as unknown. Compare an alternative parser if results diverge. |
+| [POC-02 - Capture ten seconds of POV footage with sound](https://github.com/flxnsee/Fragtake/issues/2) | D6 - APP-05 to 06 - OUT-04, OUT-09 to 10 - AT-18 | On rig A, launch a dedicated local demo session, seek to a known tick, capture ten seconds and inspect the output with FFprobe. Repeat after restarting. Check the original hash and normal launch settings. Refuse capture if another session is running. Failure blocks M1. |
+| [POC-03 - Compare camera paths with rendered takes](https://github.com/flxnsee/Fragtake/issues/3) | D7 - CAM-03 to 11 - AT-08 to 09 | Record a four-key path, a POV with changing FOV and attachments to the head and hand. Compare poses against the preview. Check that editor panels stay out of the export. List unavailable attachments in the compatibility matrix. |
+| [POC-04 - Measure layer synchronization](https://github.com/flxnsee/Fragtake/issues/4) | D2, D6, D7 - OUT-05 to 07, FX-11, FX-13 - AT-14 | Check depth, viewmodel alpha, input indicators, voice and game audio at the start, midpoint and end. Compare single-pass and multi-pass results. Keep missing layers open. |
+| [POC-05 - Measure sample rates and resource use](https://github.com/flxnsee/Fragtake/issues/5) | A, C - OUT-02 to 03 - NFR-06 to 07 - AT-13 | Measure 300, 600 and 900 distinct temporal samples per second at 60 FPS on the same moving scene. Test 4K and 240 FPS separately. Log elapsed time, drops, RAM, VRAM and disk usage. Exclude duplicate frames from sample counts. |
+| [POC-06 - Validate local scene changes](https://github.com/flxnsee/Fragtake/issues/6) | D7 - SKN-01 to 08 - FX-06 to 10 - AT-11 to 12 | Test loadouts, agents, maps, materials, environment and ReShade in an authorized local demo session. Verify original files after cleanup. Document limitations and disable unsupported operations. |
+| [POC-07 - Validate Valve and FACEIT sources](https://github.com/flxnsee/Fragtake/issues/7) | Test account - DEM-04 to 06 - AT-03 | Retrieve match history and an available Valve demo. Check FACEIT lookup and match links. Document access loss. Keep manual import available independently. |
+| [POC-08 - Validate dependency distribution and updates](https://github.com/flxnsee/Fragtake/issues/8) | A, B - APP-01 to 02 - SEC-04 to 05 - OPS-05 | Inventory component versions, sources and redistribution terms. Test installation on clean systems, signature validation, rejection of modified packages and rollback. Exclude components with unresolved distribution rights. |
 
 Run POC-01 and POC-02 in parallel. Both must pass before M1. Stable capture unlocks camera, layer, timing and scene experiments. Investigate match sources and distribution independently. For every remaining prototype, record evidence or an explicit blocker and its impact. After M0, assign owners, dependencies and low, expected and high estimates in person-days. Account for retesting after CS2 updates.
 
-## M1 · First local clip
+## M1 - First local clip
 
 1. **Parser.** Open the demo read-only. Return a schema version, demo fingerprint, time base, players, rounds, events and field availability. Test invalid files and changes after indexing.
 2. **Desktop.** Implement import, player selection, kill selection and adjustable pre-roll and post-roll. Freeze the POV, interval, frame rate and output path in a job snapshot.
@@ -45,9 +45,9 @@ Run POC-01 and POC-02 in parallel. Both must pass before M1. Stable capture unlo
 
 An event at 14 seconds on a 64 Hz timeline falls at tick 896. Four seconds of pre-roll and two of post-roll produce the half-open interval `[10, 16)` seconds or `[640, 1024)` ticks. At 60 FPS expect 360 frames and the event near zero-based frame 240. Compute `N = ceil(duration × fps)` with rational arithmetic. The ten-second capture in POC-02 is a separate test.
 
-## M2–M5 · Integration order
+## M2-M5 - Integration order
 
-- **M2.** Extend indexing to batch import, radar and filters. Integrate external sources after POC-07. Compare Player POV and Enemy clips of one duel. Merge 10–16 and 14–20 seconds into 10–20 within a group. Test sequential rendering, concatenation and retrying finalization without recapture. Offer recovered files after a crash without restarting the queue automatically.
+- **M2.** Extend indexing to batch import, radar and filters. Integrate external sources after POC-07. Compare Player POV and Enemy clips of one duel. Merge clips spanning 10 to 16 and 14 to 20 seconds into one clip spanning 10 to 20 seconds within a group. Test sequential rendering, concatenation and retrying finalization without recapture. Offer recovered files after a crash without restarting the queue automatically.
 - **M3.** After POC-03, build the in-scene editor, interpolation, shortcuts and key duplication. Store scene presets separately from session-only paths. Compare frames at and between keys. Test stopping and restarting without overwriting a take.
 - **M4.** After POC-04 through POC-06, integrate visual controls, equipment and layers. Verify depth, alpha, voices and input indicators in two independent editors. Test vertical delivery. Publish limitations for each resolution, frame rate and motion blur combination.
 - **M5.** Start server work alongside M1 once local contracts and API versions are agreed. Implement Steam OpenID, device binding, atomic job authorization and idempotent retries. Add private-by-default profiles, rankings, support, sandbox payments and operator controls. Test signed updates and rollback after POC-08.
@@ -65,12 +65,12 @@ An event at 14 seconds on a 64 Hz timeline falls at tick 896. Four seconds of pr
 
 Keep demos, frames, voice and input data local. Allow diagnostic uploads only after preview and consent. MIT covers project code. Review dependency terms, hosting and Free/Pro service rules separately before beta. Live payments require operator approval. Reassess technology choices after M0.
 
-## M6 · Acceptance
+## M6 - Acceptance
 
-QA maintains the [register](verification.csv). Each milestone indicates the target for full verification. Append a row for each retest with build, rig, result and sanitized evidence. Blocked requirements remain open until verified or explicitly revised.
+Track test results in the [verification register](verification.csv). Each row lists the milestone when the check is due. Append a row for each retest with build, rig, result and sanitized evidence. Blocked requirements remain open until verified or explicitly revised.
 
-- **Rigs.** A — Windows 11 x64, Ryzen 5 5600, RTX 3060 12 GB, 16 GB RAM, SSD, 1080p. B — Windows 11, Intel 6+ cores, AMD 8+ GB, 32 GB RAM, 150% scaling. C — NVMe, 32+ GB RAM, 16+ GB VRAM for demanding profiles.
-- **Fixtures.** D1 — Valve with side swap, D2 — FACEIT with voices, D3 — tournament recording, D4 — missing fields and duplicate names, D5 — corrupt and changed files, D6 — timing reference, D7 — layers and scene, D8 — two devices, test accounts, network faults and payment sandbox.
+- **Rigs.** A - Windows 11 x64, Ryzen 5 5600, RTX 3060 12 GB, 16 GB RAM, SSD, 1080p. B - Windows 11, Intel 6+ cores, AMD 8+ GB, 32 GB RAM, 150% scaling. C - NVMe, 32+ GB RAM, 16+ GB VRAM for demanding profiles.
+- **Fixtures.** D1 - Valve with side swap, D2 - FACEIT with voices, D3 - tournament recording, D4 - missing fields and duplicate names, D5 - corrupt and changed files, D6 - timing reference, D7 - layers and scene, D8 - two devices, test accounts, network faults and payment sandbox.
 
 | ID | Quality target |
 | --- | --- |
