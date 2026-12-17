@@ -52,18 +52,29 @@ An event at 14 seconds on a 64 Hz timeline falls at tick 896. Four seconds of pr
 - **M4.** After POC-04 through POC-06, integrate visual controls, equipment and layers. Verify depth, alpha, voices and input indicators in two independent editors. Test vertical delivery. Publish limitations for each resolution, frame rate and motion blur combination.
 - **M5.** Start server work alongside M1 once local contracts and API versions are agreed. Implement Steam OpenID, device binding, atomic job authorization and idempotent retries. Add private-by-default profiles, rankings, support, sandbox payments and operator controls. Test signed updates and rollback after POC-08.
 
-## Architecture under evaluation
+## Approved stack and repository layout
 
-| Component | Candidate | Responsibility |
+Use CMake and Ninja for C++23 and Cargo for Rust. GitHub Actions runs the automated checks. Each directory describes its first test or integration boundary. Planned modules have a README until implementation starts.
+
+| Path | Stack | First deliverable |
 | --- | --- | --- |
-| Windows | C# / .NET LTS, WPF, MVVM, SQLite | English interface, presets, queue and recovery journal |
-| Parser | Go, demoinfocs-golang | Isolated worker with resource limits for untrusted demos |
-| Local adapter | Dedicated interface, evaluate HLAE | Seeking, camera control, timing and capture during demo playback |
-| Media | FFmpeg, FFprobe | Encoding, stream validation and timestamps |
-| Server | ASP.NET Core, PostgreSQL | Devices, access, quotas, integrations, orders and audit |
-| Web | TypeScript, React | Public site, support, profiles and operator dashboard |
+| engine/core, tests | C++23, CTest | D6 timing reference |
+| workers/demo-parser | Rust, Cargo | Index local events and report missing fields |
+| apps/desktop | Qt 6, Qt Quick, QML, C++23, SQLite | Virtualize the timeline. Store presets and the recovery journal separately from session edits. |
+| apps/api | ASP.NET Core, .NET 10 LTS, PostgreSQL | Test simultaneous requests for the last available credit using idempotent authorization. |
+| apps/web | Next.js, React, TypeScript | Keep private profile fields out of public pages and shared caches. |
+| engine/camera | C++23 | Evaluate the same path for preview and capture. Compare poses at four keys and between them. |
+| engine/capture | Native C++23 | Seek in a dedicated local demo session. Refuse capture on unknown builds or existing sessions. |
+| engine/graphics | Direct3D 11 and 12 | Start with D3D11. Compare D3D12 texture transfers and queue stalls on the same scene. |
+| engine/shaders | HLSL compute shaders | Accumulate samples in linear color before compositing the HUD. Sample depth at the exposure midpoint. |
+| engine/encoding | FFmpeg libraries, NVENC, AMF, Quick Sync | Probe hardware per profile. Verify timestamps with FFprobe and record CPU fallback explicitly. |
+| contracts | FlatBuffers, named pipes, shared memory | Validate schema versions and lengths before reading bulk data. Keep CLI diagnostics separate from the wire format. |
+| assets | Asset inventory | Record origin, license and checksum before distribution. Keep game content out of Git. |
+| installer | WiX Toolset | Test installation, repair, rollback and removal on clean Windows rigs. |
+| benchmarks | Performance tests | Record hardware, commit, input hash, settings, peak memory and elapsed time. Separate warm runs from cold runs. |
+| tools | Developer utilities | Run commands at the repository root. Keep generated files in out/ and private fixtures in .local/. |
 
-Keep demos, frames, voice and input data local. Allow diagnostic uploads only after preview and consent. MIT covers project code. Review dependency terms, hosting and Free/Pro service rules separately before beta. Live payments require operator approval. Reassess technology choices after M0.
+Keep demos, frames, voice and input data local. Allow diagnostic uploads only after preview and consent. MIT covers project code. Review dependency terms, hosting and Free/Pro service rules separately before beta. Live payments require operator approval. Record measured limitations in M0 before promising hardware support.
 
 ## M6 - Acceptance
 
