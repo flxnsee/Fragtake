@@ -8,11 +8,11 @@ For bugs, include the steps, expected behavior, actual behavior and relevant ver
 
 ## Create a branch
 
-Start every task on a separate branch from the latest `main`, including small fixes and documentation changes. Use `<type>/<issue-number>-<short-description>` with lowercase words separated by hyphens.
+Start every task on a separate branch from the latest `main`, including small fixes and documentation changes. Use `<type>/<short-description>`, such as `feat/demo-parser` or `fix/audio-sync`. Use lowercase letters and separate words with hyphens. Branch names must contain no digits. Link the issue in the pull request.
 
 ```sh
 git fetch origin
-git switch --no-track -c research/1-demo-parser-coverage origin/main
+git switch --no-track -c research/demo-parser-coverage origin/main
 ```
 
 Use a prefix that fits the work, such as `feat`, `fix`, `docs`, `test`, `refactor`, `research`, `build`, `ci` or `chore`. Keep unrelated work on its own branch. Never commit directly to `main`.
