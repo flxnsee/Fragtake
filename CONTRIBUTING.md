@@ -15,7 +15,7 @@ git fetch origin
 git switch --no-track -c research/demo-parser-coverage origin/main
 ```
 
-Use a prefix that fits the work, such as `feat`, `fix`, `docs`, `test`, `refactor`, `research`, `build`, `ci` or `chore`. Keep unrelated work on its own branch. Never commit directly to `main`.
+Use one of these prefixes for branches, commits and pull requests: `feat`, `fix`, `docs`, `test`, `refactor`, `research`, `build`, `ci`, `chore`, `perf`, `style` or `revert`. Keep unrelated work on its own branch. Never commit directly to `main`.
 
 ## Commit each feature
 
@@ -34,6 +34,8 @@ Use your own Git identity. Credit only people who contributed to the change. Lea
 ## Open a pull request
 
 Target `main` and use the same title format as a commit. Link the issue with `Closes #123` if the change resolves it. Explain what changed and how you checked it. Call out any tests you could not run. Review the diff for unrelated files before merging.
+
+The checks validate the branch name, pull request title, non-merge commit subjects and whitespace. Dependency review blocks new dependencies with known high or critical vulnerabilities. Resolve review conversations before merging.
 
 ## Writing style
 

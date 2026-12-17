@@ -16,6 +16,8 @@ Turn Counter-Strike 2 demos into highlights and cinematic footage on Windows.
 
 Read the [contribution guide](CONTRIBUTING.md) before starting a task. It covers issues, branches, commits and pull requests.
 
+If you find a vulnerability, [report it privately](SECURITY.md).
+
 Fragtake is an independent project for local demo playback. Live matches are outside its scope.
 
 [MIT License](LICENSE)
