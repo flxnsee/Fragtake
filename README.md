@@ -1,21 +1,21 @@
 # Fragtake
 
-Open-source Windows toolkit for turning Counter-Strike 2 demos into highlights and cinematic footage.
+Turn Counter-Strike 2 demos into highlights and cinematic footage on Windows.
 
-**Стан проєкту — M0, перевірка здійсненності.** Готової збірки ще немає. Перша ціль — вибрати вбивство у локальному `.dem` і отримати MP4 зі звуком без ручних команд у грі.
+**Project status — M0 · Technical validation.** No installable build is available yet. The first milestone for users is a local workflow that turns a selected kill in a `.dem` file into an MP4 with sound, without manual console commands.
 
-[План розробки](docs/ROADMAP.md) · [Етапи](https://github.com/flxnsee/Fragtake/milestones) · [Задачі](https://github.com/flxnsee/Fragtake/issues) · [Реєстр перевірок](docs/verification.csv)
+[Roadmap](docs/ROADMAP.md) · [Milestones](https://github.com/flxnsee/Fragtake/milestones) · [Issues](https://github.com/flxnsee/Fragtake/issues) · [Verification register](docs/verification.csv)
 
-## З чого почати
+## First experiments
 
-1. [Перевірити парсер](https://github.com/flxnsee/Fragtake/issues/1) на різних джерелах демо та зіставити події з ручною розміткою.
-2. [Перевірити захоплення](https://github.com/flxnsee/Fragtake/issues/2) у власній локальній сесії відтворення.
-3. Зв’язати ці два прототипи через єдину часову шкалу та перевірити результат за [контрольним прикладом D6](docs/ROADMAP.md#d6).
+1. [Index four real demos](https://github.com/flxnsee/Fragtake/issues/1) and compare events against independent annotations.
+2. [Record ten seconds of POV footage](https://github.com/flxnsee/Fragtake/issues/2) in a dedicated local demo session.
+3. Connect both prototypes through a shared timeline and test the [D6 reference clip](docs/ROADMAP.md#d6).
 
-## Участь у розробці
+## Contributing
 
-Виберіть задачу, опишіть спосіб перевірки й додайте результат до pull request разом із посиланням на задачу. Для помилок вкажіть версію Windows, збірку CS2 та кроки відтворення. Залишайте демо, голоси, ключі й персональні дані локально.
+Use English for the product interface, website, source code, documentation, commits, issues and pull requests. Link the relevant issue and include reproduction steps and test results. When reporting a bug, include your Windows version and CS2 build. Keep demos, voice recordings, credentials and personal data private.
 
-Fragtake — незалежний проєкт для роботи з повторами. Інтеграція з активними матчами поза межами проєкту.
+Fragtake is an independent project for local demo playback. Live matches are outside its scope.
 
 [MIT License](LICENSE)

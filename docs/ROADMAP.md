@@ -1,86 +1,88 @@
-# План розробки Fragtake
+# Fragtake development roadmap
 
-Базова редакція ТЗ 1.0 від 17.12.2026. Цей план охоплює Windows-клієнт, локальну зйомку, вебсайт, сервер і постачання. Номери вимог збережені у [реєстрі перевірок](verification.csv). Усі критерії нижче є цілями для перевірки.
+Based on specification v1.0 dated 2026-12-17. The plan covers the Windows client, local capture, website, server and distribution. The [verification register](verification.csv) preserves the original requirement IDs. All targets are pending verification.
 
-## Етапи та критерії переходу
+**Product decision — English only.** The desktop UI, website, onboarding, diagnostics, documentation and development workflow use English. This supersedes the bilingual criteria in UX-05, WEB-01 and related acceptance checks. Keep all other criteria in effect.
 
-| Етап | Результат і перевірка |
+## Milestones and exit criteria
+
+| Milestone | Deliverable and exit criteria |
 | --- | --- |
-| [M0 · Технічна перевірка](https://github.com/flxnsee/Fragtake/milestone/1) | Перевірити POC-01–08, підготувати D1–D8, матрицю сумісності та макети. Для переходу потрібні робочі аналіз демо й запис POV. |
-| [M1 · Перший локальний кліп](https://github.com/flxnsee/Fragtake/milestone/2) | На стенді A пройти шлях від реального .dem до перевіреного MP4 зі звуком без ручних команд. Зберегти оригінал і параметри гри. |
-| [M2 · Автоматичні хайлайти](https://github.com/flxnsee/Fragtake/milestone/3) | Бібліотека, Valve, FACEIT, радар, групи кліпів, черга й склейка. Пройти AT-03–07 та перевірити відновлення. |
-| [M3 · Операторський режим](https://github.com/flxnsee/Fragtake/milestone/4) | Free, POV, Attach, ключі, графіки, гарячі клавіші й повторні дублі. Звірити перегляд із записом у AT-08–09. |
-| [M4 · Сцена, звук і експорт](https://github.com/flxnsee/Fragtake/milestone/5) | Перевірити оформлення, шари, аудіо, частоти та 4K у AT-10–14 і AT-23. Опублікувати матрицю профілів. |
-| [M5 · Продуктова бета](https://github.com/flxnsee/Fragtake/milestone/6) | Інсталятори, Steam, сайт, права, квоти, оплата, підтримка й оновлення. Пройти AT-01–02 та AT-15–22. |
-| [M6 · Реліз](https://github.com/flxnsee/Fragtake/milestone/7) | Регресія на A–C, AT-01–24, NFR-01–10, усі 117 вимог. Перевірити підпис, міграції, відкат і відновлення сервісу. |
+| [M0 · Technical validation](https://github.com/flxnsee/Fragtake/milestone/1) | Test all eight prototypes, prepare D1–D8, a compatibility matrix and screen mockups. Require working demo analysis and POV capture before M1. |
+| [M1 · First local clip](https://github.com/flxnsee/Fragtake/milestone/2) | On rig A, turn a real demo into a verified MP4 with sound without manual console commands. Preserve the original and normal game settings. |
+| [M2 · Automatic highlights](https://github.com/flxnsee/Fragtake/milestone/3) | Deliver the library, Valve and FACEIT sources, radar, clip groups, queue and concatenation. Pass AT-03 through AT-07 and recovery checks. |
+| [M3 · Cinematic camera](https://github.com/flxnsee/Fragtake/milestone/4) | Deliver Free, POV and Attach modes, curves, shortcuts and multiple takes. Match preview to capture in AT-08 and AT-09. |
+| [M4 · Scene, audio and export](https://github.com/flxnsee/Fragtake/milestone/5) | Validate appearance, layers, audio, sampling and 4K in AT-10 through AT-14 and AT-23. Publish measured profile compatibility. |
+| [M5 · Product beta](https://github.com/flxnsee/Fragtake/milestone/6) | Deliver installers, Steam sign-in, website, access controls, quotas, checkout, support and updates. Pass AT-01, AT-02 and AT-15 through AT-22. |
+| [M6 · Release](https://github.com/flxnsee/Fragtake/milestone/7) | Run regression tests across rigs A–C. Verify 117 requirements, 10 quality targets and all 24 acceptance scenarios. Test signing, migrations, rollback and recovery. |
 
-## M0 · Порядок роботи
+## M0 · Technical validation
 
-Спочатку QA готує дозволені зразки, контрольні суми й незалежну розмітку. Почати з D1 і D6 на стенді A. Для кожної перевірки записати версії ОС, драйвера, гри, парсера, адаптера й FFmpeg. Паралельно спроєктувати екрани бібліотеки, вибору моменту, запису та відновлення з помилок.
+QA prepares authorized samples, checksums and independent annotations. Start with D1 and D6 on rig A. Record OS, driver, game, parser, adapter and FFmpeg versions. In parallel, prototype the library, event selection, capture and recovery screens.
 
-| Задача | Залежності | Результат |
+| Issue | Coverage | Experiment |
 | --- | --- | --- |
-| [POC-01 · Проіндексувати чотири реальні демо](https://github.com/flxnsee/Fragtake/issues/1) | D1–D4 · DEM-07–10 · NFR-02–03 | Запустити ізольований парсер на Valve, FACEIT, турнірному та неповному записах. Зіставити тіки й учасників із ручною розміткою. Описати наявність координат, кнопок, інвентарю й голосів. Відсутні поля позначити як невідомі. За розбіжностей порівняти інший парсер. |
-| [POC-02 · Записати 10 секунд POV зі звуком](https://github.com/flxnsee/Fragtake/issues/2) | D6 · APP-05–06 · OUT-04, OUT-09–10 · AT-18 | На A відкрити власну локальну сесію демо, перейти до заданого тіка, записати 10 с, перевірити FFprobe і повторити після перезапуску. Звірити хеш демо й параметри звичайної гри. Якщо вже запущено сторонню сесію, відмовити в захопленні. Невдача блокує M1. |
-| [POC-03 · Звірити рух камери з готовим дублем](https://github.com/flxnsee/Fragtake/issues/3) | D7 · CAM-03–11 · AT-08–09 | Зняти шлях із чотирма ключами, POV зі зміною FOV та прив’язки до голови й руки. Порівняти пози з переглядом. Перевірити відсутність панелей у файлі. Окремо занести недоступні прив’язки до матриці. |
-| [POC-04 · Перевірити синхронність шарів](https://github.com/flxnsee/Fragtake/issues/4) | D2, D6, D7 · OUT-05–07, FX-11, FX-13 · AT-14 | Зіставити глибину, альфу рук, кнопки, голоси й звук гри на початку, посередині та наприкінці. Порівняти один прохід із повторними проходами. Відсутні шари залишити відкритими. |
-| [POC-05 · Виміряти частоту вибірок і витрати ресурсів](https://github.com/flxnsee/Fragtake/issues/5) | A, C · OUT-02–03 · NFR-06–07 · AT-13 | Для одного рухомого епізоду виміряти 300/600/900 реальних вибірок за секунду при 60 FPS. Окремо перевірити 4K та 240 FPS. Зафіксувати час, пропуски, RAM, VRAM і диск. Повтори кадрів не зараховувати. |
-| [POC-06 · Перевірити локальні зміни сцени](https://github.com/flxnsee/Fragtake/issues/6) | D7 · SKN-01–08 · FX-06–10 · AT-11–12 | У дозволеній локальній сесії перевірити комплект, агента, карту, матеріали, оточення й ReShade. Звірити оригінал після очищення. Задокументувати обмеження та заблокувати непідтримувані операції. |
-| [POC-07 · Перевірити джерела Valve і FACEIT](https://github.com/flxnsee/Fragtake/issues/7) | Тестовий профіль · DEM-04–06 · AT-03 | Перевірити історію матчів і завантаження доступного Valve-демо, пошук та сторінку матчу FACEIT. Записати поведінку при втраті доступу. Ручний імпорт залишити незалежним сценарієм. |
-| [POC-08 · Перевірити постачання компонентів](https://github.com/flxnsee/Fragtake/issues/8) | A, B · APP-01–02 · SEC-04–05 · OPS-05 | Скласти перелік версій, походження й умов поширення залежностей. На чистому стенді перевірити інсталяцію, підпис, відмову для зміненого пакета та відкат. Компоненти з невизначеними правами виключити зі збірки. |
+| [POC-01 · Index four real demos](https://github.com/flxnsee/Fragtake/issues/1) | D1–D4 · DEM-07–10 · NFR-02–03 | Run the isolated parser on Valve, FACEIT, tournament and incomplete demos. Compare ticks and players with independent annotations. Report coverage of positions, inputs, inventory and voice data. Mark missing fields as unknown. Compare an alternative parser if results diverge. |
+| [POC-02 · Capture ten seconds of POV footage with sound](https://github.com/flxnsee/Fragtake/issues/2) | D6 · APP-05–06 · OUT-04, OUT-09–10 · AT-18 | On rig A, launch a dedicated local demo session, seek to a known tick, capture ten seconds and inspect the output with FFprobe. Repeat after restarting. Check the original hash and normal launch settings. Refuse capture if another session is running. Failure blocks M1. |
+| [POC-03 · Compare camera paths with rendered takes](https://github.com/flxnsee/Fragtake/issues/3) | D7 · CAM-03–11 · AT-08–09 | Record a four-key path, a POV with changing FOV and attachments to the head and hand. Compare poses against the preview. Check that editor panels stay out of the export. List unavailable attachments in the compatibility matrix. |
+| [POC-04 · Measure layer synchronization](https://github.com/flxnsee/Fragtake/issues/4) | D2, D6, D7 · OUT-05–07, FX-11, FX-13 · AT-14 | Check depth, viewmodel alpha, input indicators, voice and game audio at the start, midpoint and end. Compare single-pass and multi-pass results. Keep missing layers open. |
+| [POC-05 · Measure sample rates and resource use](https://github.com/flxnsee/Fragtake/issues/5) | A, C · OUT-02–03 · NFR-06–07 · AT-13 | Measure 300, 600 and 900 distinct temporal samples per second at 60 FPS on the same moving scene. Test 4K and 240 FPS separately. Log elapsed time, drops, RAM, VRAM and disk usage. Exclude duplicate frames from sample counts. |
+| [POC-06 · Validate local scene changes](https://github.com/flxnsee/Fragtake/issues/6) | D7 · SKN-01–08 · FX-06–10 · AT-11–12 | Test loadouts, agents, maps, materials, environment and ReShade in an authorized local demo session. Verify original files after cleanup. Document limitations and disable unsupported operations. |
+| [POC-07 · Validate Valve and FACEIT sources](https://github.com/flxnsee/Fragtake/issues/7) | Test account · DEM-04–06 · AT-03 | Retrieve match history and an available Valve demo. Check FACEIT lookup and match links. Document access loss. Keep manual import available independently. |
+| [POC-08 · Validate dependency distribution and updates](https://github.com/flxnsee/Fragtake/issues/8) | A, B · APP-01–02 · SEC-04–05 · OPS-05 | Inventory component versions, sources and redistribution terms. Test installation on clean systems, signature validation, rejection of modified packages and rollback. Exclude components with unresolved distribution rights. |
 
-POC-01 та POC-02 можна виконувати паралельно. Після стабільного запису перевіряти камеру, шари, час і сцену. Джерела матчів та умови постачання дослідити незалежно. До M1 потрібні успішні POC-01 і POC-02. Для решти зафіксувати доказ або блокер із впливом на відповідний етап. Після M0 оцінити кожну групу робіт у людино-днях за трьома сценаріями, призначити виконавців і врахувати повторні перевірки після оновлень CS2.
+Run POC-01 and POC-02 in parallel. Both must pass before M1. Stable capture unlocks camera, layer, timing and scene experiments. Investigate match sources and distribution independently. For every remaining prototype, record evidence or an explicit blocker and its impact. After M0, assign owners, dependencies and low, expected and high estimates in person-days. Account for retesting after CS2 updates.
 
-## M1 · Перший кліп
+## M1 · First local clip
 
-1. **Парсер.** Відкрити файл лише для читання. Передати клієнту версію схеми, відбиток демо, часову базу, гравців, раунди, події та доступність полів. Перевірити пошкоджені й змінені файли.
-2. **Клієнт.** Побудувати шлях від імпорту до вибору гравця, вбивства й відступів. Зберегти незмінний план завдання з POV, межами, частотою та вихідним каталогом.
-3. **Відтворення.** Перевірити Steam, сумісність, місце й права запису. Працювати тільки з власним локальним процесом демо в режимі `-insecure`. За наявності чужої сесії зупинити підготовку. Невідомі збірки блокують залежні функції.
-4. **Медіа.** Передати кадри й звук через обмежений буфер у FFmpeg. Перевірити тимчасовий H.264 MP4 через FFprobe, декодування й контроль синхронності. Після успіху присвоїти унікальне ім’я. При збої зберегти журнал і придатні до відновлення дані.
-5. **QA.** На A повторити після перезапуску, перевірити скасування й дефіцит місця. Звірити хеш джерела та параметри звичайного запуску CS2.
+1. **Parser.** Open the demo read-only. Return a schema version, demo fingerprint, time base, players, rounds, events and field availability. Test invalid files and changes after indexing.
+2. **Desktop.** Implement import, player selection, kill selection and adjustable pre-roll and post-roll. Freeze the POV, interval, frame rate and output path in a job snapshot.
+3. **Playback.** Check Steam, compatibility, disk space and write access. Launch only a dedicated local demo process with `-insecure`. Stop preparation if another session exists. Disable dependent features on unknown builds.
+4. **Media.** Stream frames and audio to FFmpeg through bounded buffers. Verify the temporary H.264 MP4 with FFprobe, decoding and synchronization checks. Assign a unique final name after validation. Preserve recovery data and a journal on failure.
+5. **QA.** Repeat after restart on rig A. Test cancellation and low disk space. Compare the source hash and normal CS2 launch settings before and after capture.
 
 ### D6
 
-Контрольна подія на 14 с за частоти 64 кроки/с має тік 896. Відступи 4 с і 2 с дають інтервал [10, 16) с, тобто [640, 1024) у тіках. Для 60 FPS очікуємо 360 кадрів та подію біля кадру 240 за нумерації з нуля. Загальне правило — `N = ceil(duration × fps)` з раціональною арифметикою. Десятисекундний запис POC-02 є окремою перевіркою.
+An event at 14 seconds on a 64 Hz timeline falls at tick 896. Four seconds of pre-roll and two of post-roll produce the half-open interval `[10, 16)` seconds or `[640, 1024)` ticks. At 60 FPS expect 360 frames and the event near zero-based frame 240. Compute `N = ceil(duration × fps)` with rational arithmetic. The ten-second capture in POC-02 is a separate test.
 
-## M2–M5 · Залежності й порядок інтеграції
+## M2–M5 · Integration order
 
-- **M2.** Розширити індекс до пакетного імпорту, радара та фільтрів. Інтегрувати джерела після POC-07. Для однієї дуелі порівняти Player POV і Enemy. В одній групі об’єднати 10–16 та 14–20 у 10–20 с. Перевірити послідовну чергу, склейку та повторну фіналізацію без нового запису. Після збою показувати знайдені файли без автозапуску черги.
-- **M3.** Після POC-03 реалізувати редактор руху поверх сцени, інтерполяцію, гарячі клавіші й дублікати ключів. Зберігати пресети окремо від тимчасової траєкторії. Звірити кадри на ключах і між ними, перевірити зупинку без перезапису попереднього дубля.
-- **M4.** Після POC-04–06 підключити оформлення, спорядження та шари. У двох незалежних редакторах звірити глибину, альфу, голоси й індикатор кнопок. Перевірити вертикальний монтаж. Для кожної комбінації роздільності, FPS і розмиття зазначити виміряні обмеження.
-- **M5, паралельно з M1.** Узгодити версії локальних контрактів і серверного API, потім почати Steam OpenID, прив’язку пристрою, атомарну авторизацію завдань і повтори запитів без подвійного списання. Далі додати профілі з приватністю за замовчуванням, рейтинг, підтримку, платежі в пісочниці та панель оператора. Перевірити підписані оновлення й відкат після POC-08.
+- **M2.** Extend indexing to batch import, radar and filters. Integrate external sources after POC-07. Compare Player POV and Enemy clips of one duel. Merge 10–16 and 14–20 seconds into 10–20 within a group. Test sequential rendering, concatenation and retrying finalization without recapture. Offer recovered files after a crash without restarting the queue automatically.
+- **M3.** After POC-03, build the in-scene editor, interpolation, shortcuts and key duplication. Store scene presets separately from session-only paths. Compare frames at and between keys. Test stopping and restarting without overwriting a take.
+- **M4.** After POC-04 through POC-06, integrate visual controls, equipment and layers. Verify depth, alpha, voices and input indicators in two independent editors. Test vertical delivery. Publish limitations for each resolution, frame rate and motion blur combination.
+- **M5.** Start server work alongside M1 once local contracts and API versions are agreed. Implement Steam OpenID, device binding, atomic job authorization and idempotent retries. Add private-by-default profiles, rankings, support, sandbox payments and operator controls. Test signed updates and rollback after POC-08.
 
-## Архітектура для перевірки
+## Architecture under evaluation
 
-| Компонент | Початковий вибір | Межа відповідальності |
+| Component | Candidate | Responsibility |
 | --- | --- | --- |
-| Windows | C# / .NET LTS, WPF, MVVM, SQLite | Екрани українською та англійською, пресети, черга, журнал відновлення |
-| Парсер | Go, demoinfocs-golang | Ізольований процес з обмеженими ресурсами для недовірених файлів |
-| Локальний адаптер | Власний інтерфейс, оцінити HLAE | Позиціювання, камера, контроль часу та захоплення лише в режимі демо |
-| Медіа | FFmpeg, FFprobe | Кодування, перевірка потоків, звірка часових міток |
-| Сервер | ASP.NET Core, PostgreSQL | Пристрої, права, квоти, інтеграції, замовлення, аудит |
-| Веб | TypeScript, React | Сайт, підтримка, профілі, операторська панель |
+| Windows | C# / .NET LTS, WPF, MVVM, SQLite | English interface, presets, queue and recovery journal |
+| Parser | Go, demoinfocs-golang | Isolated worker with resource limits for untrusted demos |
+| Local adapter | Dedicated interface, evaluate HLAE | Seeking, camera control, timing and capture during demo playback |
+| Media | FFmpeg, FFprobe | Encoding, stream validation and timestamps |
+| Server | ASP.NET Core, PostgreSQL | Devices, access, quotas, integrations, orders and audit |
+| Web | TypeScript, React | Public site, support, profiles and operator dashboard |
 
-Демо, кадри, голоси та натискання залишаються локально. Діагностика за згодою, з попереднім переглядом. MIT стосується власного коду. До бети окремо узгодити модель хостингу, тарифні правила Free/Pro та розповсюдження залежностей. Реальні платежі потребують рішення оператора. Вибір технологій переглянути за результатами M0.
+Keep demos, frames, voice and input data local. Allow diagnostic uploads only after preview and consent. MIT covers project code. Review dependency terms, hosting and Free/Pro service rules separately before beta. Live payments require operator approval. Reassess technology choices after M0.
 
-## M6 · Приймання
+## M6 · Acceptance
 
-QA веде [реєстр](verification.csv). Етап у рядку означає ціль повної перевірки. Для повторних прогонів додавати записи з версією збірки, стендом, фактичним результатом та посиланням на знеособлений доказ. Блокер залишається відкритим до перевірки або погодженої зміни ТЗ.
+QA maintains the [register](verification.csv). Each milestone indicates the target for full verification. Append a row for each retest with build, rig, result and sanitized evidence. Blocked requirements remain open until verified or explicitly revised.
 
-- **Стенди.** A — Windows 11 x64, Ryzen 5 5600, RTX 3060 12 ГБ, 16 ГБ RAM, SSD, 1080p. B — Windows 11, Intel 6+ ядер, AMD 8+ ГБ, 32 ГБ RAM, масштаб 150%. C — NVMe, 32+ ГБ RAM, 16+ ГБ VRAM для важких профілів.
-- **Матеріали.** D1 — Valve зі зміною сторін, D2 — FACEIT з голосами, D3 — турнірний запис, D4 — неповні дані та повтори ніків, D5 — пошкоджені й змінені файли, D6 — контроль часу, D7 — шари та сцена, D8 — два пристрої, тестові облікові записи, мережеві збої й платіжна пісочниця.
+- **Rigs.** A — Windows 11 x64, Ryzen 5 5600, RTX 3060 12 GB, 16 GB RAM, SSD, 1080p. B — Windows 11, Intel 6+ cores, AMD 8+ GB, 32 GB RAM, 150% scaling. C — NVMe, 32+ GB RAM, 16+ GB VRAM for demanding profiles.
+- **Fixtures.** D1 — Valve with side swap, D2 — FACEIT with voices, D3 — tournament recording, D4 — missing fields and duplicate names, D5 — corrupt and changed files, D6 — timing reference, D7 — layers and scene, D8 — two devices, test accounts, network faults and payment sandbox.
 
-| ID | Ціль перевірки |
+| ID | Quality target |
 | --- | --- |
-| NFR-01 | A, 200 кліпів, 100 операцій, p95 до 150 мс |
-| NFR-02 | A, близько 500 МБ, медіана 5 холодних запусків до 45 с |
-| NFR-03 | Збіг подій, межі до одного кроку, позиція до 0,1 одиниці, кути й FOV до 0,1° |
-| NFR-04 | Рівно N кадрів, монотонні мітки, шари до одного кадру, звук до 20 мс у трьох точках |
-| NFR-05 | 20 завдань і 10 дублів без аварій та залишкових процесів, приріст пам’яті до 15% від третього прогрітого завдання |
-| NFR-06 | 20% резерву диска понад прогноз і безпечна зупинка при дефіциті |
-| NFR-07 | Три прогони на профіль, пояснення та погодження сповільнення медіани понад 15% |
-| NFR-08 | 50 клієнтів протягом 10 хв, p95 авторизації до 500 мс, 5xx менше 0,5% |
-| NFR-09 | Відновлення до 4 год, втрата даних до 15 хв, звірка замовлень |
-| NFR-10 | Відстеження етапу збою за випадковим ID без вмісту демо |
+| NFR-01 | Rig A, 200 clips, 100 operations, p95 up to 150 ms |
+| NFR-02 | Rig A, about 500 MB, median of five cold runs up to 45 s |
+| NFR-03 | Exact event identities and counts, boundaries within one source step, position within 0.1 units, angles and FOV within 0.1° |
+| NFR-04 | Exactly N frames, monotonic timestamps, layers within one frame and audio within 20 ms at three checkpoints |
+| NFR-05 | 20 jobs and 10 takes without crashes or orphan processes, memory growth up to 15% from the third warmed-up job |
+| NFR-06 | 20% disk headroom above forecast and safe interruption on low space |
+| NFR-07 | Three runs per profile, investigate and approve median slowdowns over 15% |
+| NFR-08 | 50 clients for 10 minutes, authorization p95 up to 500 ms, 5xx below 0.5% |
+| NFR-09 | Restore within four hours, lose at most 15 minutes of data and reconcile orders |
+| NFR-10 | Trace failures by random ID without demo contents |
 
-Перед випуском повторити всі 24 сценарії на підтримуваних конфігураціях, перевірити клавіші, формати та ефекти. Для AT-24 додати невідому збірку гри. Вимагати реальні записи для інтеграцій, закрити дефекти втрати даних, доступу, приватності й оплат. Передати відтворювані збірки, обидва підписані інсталятори, контрольні суми, ліцензії, контракти, міграції, інструкції користувача й оператора, план відкликання, докази відновлення з резервної копії та результати тестів.
+Repeat all 24 scenarios on supported configurations. Check shortcuts, formats and effects. Include an unknown game build in AT-24. Require real capture evidence for integrations. Resolve data loss, access, privacy and billing defects. Deliver reproducible builds, both signed installers, checksums, licenses, contracts, migrations, user and operator guides, a recall plan, restore evidence and benchmark results.
