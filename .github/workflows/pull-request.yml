@@ -1,0 +1,64 @@
+name: Pull request
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pull-request-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  conventions:
+    name: Contribution checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check branch, title and commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          types='(feat|fix|docs|test|refactor|research|build|ci|chore|perf|style|revert)'
+          branch="^$types/[a-z]+(-[a-z]+)*$"
+          subject="^$types(\\([a-z0-9._/-]+\\))?!?: [^[:space:]].*$"
+          if [[ ! "$GITHUB_HEAD_REF" =~ $branch ]]; then
+            echo "Use a branch name like feat/demo-parser. Use lowercase letters and hyphens only."
+            exit 1
+          fi
+          if [[ ! "$PR_TITLE" =~ $subject ]]; then
+            echo "Use a pull request title like fix(export): correct audio timing"
+            exit 1
+          fi
+          git log --no-merges --format='%h %s' "$BASE..$HEAD_SHA" |
+          while read -r hash message; do
+            if [[ ! "$message" =~ $subject ]]; then
+              echo "Commit $hash needs a Conventional Commits subject."
+              exit 1
+            fi
+          done
+          git diff --check "$BASE...$HEAD_SHA"
+
+  dependencies:
+    name: Dependency review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
