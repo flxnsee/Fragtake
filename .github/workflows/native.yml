@@ -7,6 +7,15 @@ on:
 permissions:
   contents: read
 jobs:
+  parser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: cargo fmt --check
+      - run: cargo test --locked
   timeline:
     runs-on: windows-2022
     timeout-minutes: 10
