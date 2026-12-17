@@ -33,3 +33,7 @@ ctest --preset release
 ```
 
 See the [workspace map](docs/ROADMAP.md#approved-stack-and-repository-layout) for component boundaries.
+
+## Inspect a local demo
+
+The [Rust worker](workers/demo-parser/README.md) prints round starts and deaths as JSON. Run it on a trusted local fixture with `cargo run --locked --release -p fragtake-demo -- .local/sample.dem`.
