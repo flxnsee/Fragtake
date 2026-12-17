@@ -4,7 +4,7 @@ Turn Counter-Strike 2 demos into highlights and cinematic footage on Windows.
 
 **M0 - Technical validation.** We're testing demo parsing and recording. There's no installable build yet. Our first goal is to let you select a kill in a `.dem` file and export an MP4 with sound without typing console commands.
 
-[Roadmap](docs/ROADMAP.md) · [Milestones](https://github.com/flxnsee/Fragtake/milestones) · [Issues](https://github.com/flxnsee/Fragtake/issues) · [Verification register](docs/verification.csv)
+[Roadmap](docs/ROADMAP.md) - [Milestones](https://github.com/flxnsee/Fragtake/milestones) - [Issues](https://github.com/flxnsee/Fragtake/issues) - [Verification register](docs/verification.csv)
 
 ## First experiments
 
