@@ -5,6 +5,9 @@
 **/obj/
 node_modules/
 dist/
+/out/
+/target/
+/CMakeUserPresets.json
 artifacts/
 .local/
 .env
