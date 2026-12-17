@@ -21,3 +21,15 @@ If you find a vulnerability, [report it privately](SECURITY.md).
 Fragtake is an independent project for local demo playback. Live matches are outside its scope.
 
 [MIT License](LICENSE)
+
+## Build the timing tests
+
+From an x64 Visual Studio developer shell with CMake 3.25+ and Ninja, run these commands at the repository root.
+
+```sh
+cmake --preset release
+cmake --build --preset release
+ctest --preset release
+```
+
+See the [workspace map](docs/ROADMAP.md#approved-stack-and-repository-layout) for component boundaries.

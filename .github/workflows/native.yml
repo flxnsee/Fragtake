@@ -1,0 +1,19 @@
+name: Native tests
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  timeline:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: cmake -S . -B out/ci -A x64
+      - run: cmake --build out/ci --config Release
+      - run: ctest --test-dir out/ci -C Release --output-on-failure
