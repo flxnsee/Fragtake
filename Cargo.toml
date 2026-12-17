@@ -1,0 +1,3 @@
+[workspace]
+members = ["workers/demo-parser"]
+resolver = "3"
